@@ -3,7 +3,7 @@
 <package format="3">
   <name>yahboom_rosmaster_system_tests</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
+  <description>Integration and system tests for verifying Yahboom Rosmaster robot functionality.</description>
   <maintainer email="automaticaddison@todo.com">ubuntu</maintainer>
   <license>BSD-3-Clause</license>
 

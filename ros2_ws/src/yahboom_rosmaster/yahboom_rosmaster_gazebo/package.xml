@@ -3,7 +3,7 @@
 <package format="3">
   <name>yahboom_rosmaster_gazebo</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
+  <description>Gazebo simulation support for Yahboom Rosmaster robots, including worlds and launch files.</description>
   <maintainer email="ajitesh@gamil.com">Ajitesh</maintainer>
   <license>BSD-3-Clause</license>
 
