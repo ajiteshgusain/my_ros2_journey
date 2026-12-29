@@ -42,9 +42,9 @@ endif()
 
 
 
-# Copy necessary files to designated locations in the project
-install (
-  DIRECTORY config launch
-  DESTINATION share/${PROJECT_NAME}
-)
+# # Copy necessary files to designated locations in the project
+# install (
+#   DIRECTORY config launch
+#   DESTINATION share/${PROJECT_NAME}
+# )
 ament_package()
