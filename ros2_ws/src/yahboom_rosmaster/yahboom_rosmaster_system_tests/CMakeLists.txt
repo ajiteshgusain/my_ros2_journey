@@ -1,25 +1,17 @@
-<?xml version="1.0"?>
-<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
-<package format="3">
-  <name>yahboom_rosmaster_system_tests</name>
-  <version>0.0.0</version>
-  <description>Integration and system tests for verifying Yahboom ROSMASTER robot functionality</description>
-  <maintainer email="automaticaddison@todo.com">ubuntu</maintainer>
-  <license>BSD-3-Clause</license>
+cmake_minimum_required(VERSION 3.8)
+project(yahboom_rosmaster_system_tests)
 
-  <buildtool_depend>ament_cmake</buildtool_depend>
+if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+  add_compile_options(-Wall -Wextra -Wpedantic)
+endif()
 
-  <depend>rclcpp</depend>
-  <depend>rclcpp_action</depend>
-  <depend>geometry_msgs</depend>
-  <depend>std_msgs</depend>
-  <depend>rcl_interfaces</depend>
-  <depend>yahboom_rosmaster_msgs</depend>
+find_package(ament_cmake REQUIRED)
 
-  <test_depend>ament_lint_auto</test_depend>
-  <test_depend>ament_lint_common</test_depend>
+if(BUILD_TESTING)
+  find_package(ament_lint_auto REQUIRED)
+  set(ament_cmake_copyright_FOUND TRUE)
+  set(ament_cmake_cpplint_FOUND TRUE)
+  ament_lint_auto_find_test_dependencies()
+endif()
 
-  <export>
-    <build_type>ament_cmake</build_type>
-  </export>
-</package>
+ament_package()

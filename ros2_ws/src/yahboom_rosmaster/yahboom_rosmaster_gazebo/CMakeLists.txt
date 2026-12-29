@@ -1,34 +1,28 @@
-<?xml version="1.0"?>
-<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
-<package format="3">
-  <name>yahboom_rosmaster_gazebo</name>
-  <version>0.0.0</version>
-  <description>Gazebo simulation support for Yahboom ROSMASTER robots including worlds and launch files</description>
-  <maintainer email="automaticaddison@todo.com">ubuntu</maintainer>
-  <license>BSD-3-Clause</license>
+cmake_minimum_required(VERSION 3.8)
+project(yahboom_rosmaster_gazebo)
 
-  <buildtool_depend>ament_cmake</buildtool_depend>
+if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+  add_compile_options(-Wall -Wextra -Wpedantic)
+endif()
 
-  <depend>controller_manager</depend>
-  <depend>gz_ros2_control</depend>
-  <depend>python3-numpy</depend>
-  <depend>rclcpp</depend>
-  <depend>ros_gz</depend>
-  <depend>ros_gz_bridge</depend>
-  <depend>ros_gz_image</depend>
-  <depend>ros_gz_sim</depend>
-  <depend>ros2_control</depend>
-  <depend>ros2_controllers</depend>
-  <depend>trajectory_msgs</depend>
-  <depend>xacro</depend>
-  <exec_depend>gz_ros2_control_demos</exec_depend>
-  <exec_depend>rqt_robot_steering</exec_depend>
-  <exec_depend>rviz_imu_plugin</exec_depend>
+find_package(ament_cmake REQUIRED)
+find_package(controller_manager REQUIRED)
+find_package(gz_ros2_control REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(ros_gz REQUIRED)
+find_package(ros_gz_bridge REQUIRED)
+find_package(ros_gz_image REQUIRED)
+find_package(ros_gz_sim REQUIRED)
+find_package(ros2_control REQUIRED)
+find_package(ros2_controllers REQUIRED)
+find_package(trajectory_msgs REQUIRED)
+find_package(xacro REQUIRED)
 
-  <test_depend>ament_lint_auto</test_depend>
-  <test_depend>ament_lint_common</test_depend>
+if(BUILD_TESTING)
+  find_package(ament_lint_auto REQUIRED)
+  set(ament_cmake_copyright_FOUND TRUE)
+  set(ament_cmake_cpplint_FOUND TRUE)
+  ament_lint_auto_find_test_dependencies()
+endif()
 
-  <export>
-    <build_type>ament_cmake</build_type>
-  </export>
-</package>
+ament_package()
