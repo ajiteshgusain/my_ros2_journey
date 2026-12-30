@@ -7,11 +7,23 @@ endif()
 
 find_package(ament_cmake REQUIRED)
 
+
+install (
+  DIRECTORY launch scripts
+  DESTINATION share/${PROJECT_NAME}
+)
+
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
   set(ament_cmake_copyright_FOUND TRUE)
   set(ament_cmake_cpplint_FOUND TRUE)
   ament_lint_auto_find_test_dependencies()
 endif()
+
+# Copy necessary files to designated locations in the project
+install (
+  DIRECTORY launch
+  DESTINATION share/${PROJECT_NAME}
+)
 
 ament_package()

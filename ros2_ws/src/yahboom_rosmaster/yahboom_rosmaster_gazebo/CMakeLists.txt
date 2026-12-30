@@ -25,4 +25,15 @@ if(BUILD_TESTING)
   ament_lint_auto_find_test_dependencies()
 endif()
 
+# Copy necessary files to designated locations in the project
+install (
+  DIRECTORY config
+  DESTINATION share/${PROJECT_NAME}
+)
+
+# Copy necessary files to designated locations in the project
+install (
+  DIRECTORY launch models worlds rviz
+  DESTINATION share/${PROJECT_NAME}
+)
 ament_package()
